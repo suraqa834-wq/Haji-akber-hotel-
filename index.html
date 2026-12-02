@@ -1,1 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quetta Haji Akbar Hotel — POS & Khata</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-alt: #faf7f0;
+      --ink: #1b1917;
+      --muted: #665f57;
+      --line: #e4ddd0;
+      --brand: #14532d;
+      --brand-ink: #ffffff;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --radius: 14px;
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Nastaliq Urdu", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    body.urdu-mode {
+      direction: rtl;
+    }
+
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hotel-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill.warn {
+      background: var(--accent-soft);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    .btn-cash {
+      background: var(--ok);
+      color: #ffffff;
+      border-color: var(--ok);
+      font-size: 0.95rem;
+      padding: 9px 16px;
+    }
+
+    .btn-udhaar {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-size: 0.95rem;
+      padding: 9px 16px;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .btn-soft {
+      background: var(--surface-alt);
+    }
+
+    .led-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .led-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .led-card {
+      background: #141714;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 8px 11px;
+      border: 1px solid #262b26;
+    }
+
+    .led-label {
+      font-size: 0.72rem;
+      color: #a3b1a6;
+      font-weight: 600;
+    }
+
+    .led-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #4ade80;
+      margin-top: 2px;
+    }
+
+    .led-num.amber {
+      color: #fbbf24;
+    }
+
+    .led-num.rose {
+      color: #f87171;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .panel-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 8px;
+    }
+
+    .item-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .item-card:hover {
+      border-color: var(--brand);
+    }
+
+    .item-card:active {
+      transform: scale(0.97);
+      background: #ecfdf5;
+    }
+
+    .item-icon {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .item-price {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brand);
+      background: #dcfce7;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .order-box {
+      margin-top: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .order-lines {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 28px;
+      margin-bottom: 8px;
+    }
+
+    .order-chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+        .order-chip button {
+      border: none;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-radius: 5px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 5px;
+    }
+
+    .order-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .order-total {
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 7px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .khata-row, .exp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.82rem;
+    }
+
+    .khata-row:last-child, .exp-row:last-child {
+      border-bottom: none;
+    }
+
+    .khata-bal {
+      font-weight: 900;
+      color: var(--danger);
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    input, select {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 0.84rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input.grow {
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .recent-list {
+      max-height: 170px;
+      overflow-y: auto;
+      font-size: 0.78rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 500px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: #101612;
+      color: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .lock-screen.active {
+      display: flex;
+    }
+
+    .lock-card {
+      background: #1b241e;
+      border: 1px solid #2f3e34;
+      border-radius: 18px;
+      max-width: 430px;
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .contact-box {
+      background: #0f1511;
+      border: 1px dashed #4ade80;
+      border-radius: 12px;
+      padding: 10px;
+      margin: 12px 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <header class="topbar">
+      <div class="hotel-title" id="hotelTitle">Quetta Haji Akbar Hotel</div>
+      <div class="topbar-right">
+        <span class="pill warn" id="trialPill">24h: 24:00:00</span>
+        <button class="btn btn-soft" id="langToggleBtn" type="button">اردو</button>
+        <button class="btn btn-soft" id="openAdminBtn" type="button">Admin</button>
+      </div>
+    </header>
+
+    <section class="led-strip">
+      <div class="led-card">
+        <div class="led-label" id="lblCashToday">Cash Sale</div>
+        <div class="led-num" id="ledCash">0</div>
+      </div>
+      <div class="led-card">
+        <div class="led-label" id="lblUdhaarTotal">Total Udhaar</div>
+        <div class="led-num amber" id="ledUdhaar">0</div>
+      </div>
+      <div class="led-card">
+        <div class="led-label" id="lblExpense">Expenses</div>
+        <div class="led-num rose" id="ledExpense">0</div>
+      </div>
+      <div class="led-card">
+        <div class="led-label" id="lblNetDrawer">Net Drawer</div>
+        <div class="led-num" id="ledNet">0</div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title" id="lblMenuTitle">Hotel Menu</div>
+          <span class="muted" id="lblSubRateHint">Rs. 1500 / Month</span>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <div class="order-box">
+          <div class="order-lines" id="orderLines"></div>
+          <div class="order-footer">
+            <div class="order-total">
+              <span id="lblBillTotal">Bill</span>: Rs. <span id="orderTotalVal">0</span>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-soft" id="clearOrderBtn" type="button">Clear</button>
+              <button class="btn btn-cash" id="cashBillBtn" type="button">CASH</button>
+              <button class="btn btn-udhaar" id="openUdhaarModalBtn" type="button">UDHAAR</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="sub-tabs">
+          <button class="tab-btn active" id="tabKhataBtn" type="button">Udhaar Khata</button>
+          <button class="tab-btn" id="tabExpenseBtn" type="button">Kharcha</button>
+        </div>
+
+        <div id="khataSection">
+          <form class="inline-form" id="wasooliForm">
+            <select id="wasooliCustomerSelect" class="grow"></select>
+            <input type="number" id="wasooliAmount" placeholder="Rs." min="1" style="width:84px" />
+            <button class="btn btn-primary" type="submit" id="wasooliSubmitBtn">Jama</button>
+          </form>
+          <div id="khataList"></div>
+        </div>
+
+        <div id="expenseSection" class="hidden">
+          <form class="inline-form" id="expenseForm">
+            <input type="text" id="expenseTitle" class="grow" placeholder="Doodh / Patti / Gas" />
+            <input type="number" id="expenseAmount" placeholder="Rs." min="1" style="width:84px" />
+            <button class="btn btn-danger" type="submit" id="expenseSubmitBtn">Add</button>
+          </form>
+          <div id="expenseList"></div>
+        </div>
+
+        <div style="margin-top:10px">
+          <div class="panel-title" style="margin-bottom:4px" id="lblRecentBills">Recent Bills</div>
+          <div class="recent-list" id="recentBillsList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Udhaar Customer Modal -->
+  <div class="modal-backdrop" id="udhaarModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="udhaarModalTitle">Select or Add Udhaar Name</div>
+        <button class="btn" id="closeUdhaarModalBtn" type="button">X</button>
+      </div>
+      <div id="quickCustomerChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+      <div class="inline-form">
+        <input type="text" id="udhaarCustomerInput" class="grow" placeholder="Gahak ka naam..." />
+        <button class="btn btn-udhaar" id="confirmUdhaarBtn" type="button">Save Udhaar</button>
+      </div>
+    </div>
+  </div>
+  
