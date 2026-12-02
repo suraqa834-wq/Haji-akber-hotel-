@@ -239,6 +239,7 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .panel-title {
@@ -393,7 +394,7 @@
       border-color: var(--brand);
     }
 
-    .khata-row, .exp-row {
+    .khata-row, .exp-row, .archive-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -403,8 +404,25 @@
       font-size: 0.83rem;
     }
 
-    .khata-row:last-child, .exp-row:last-child {
+    .khata-row:last-child, .exp-row:last-child, .archive-card:last-child {
       border-bottom: none;
+    }
+
+    .archive-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      margin-bottom: 8px;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .archive-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 900;
     }
 
     .khata-bal {
@@ -437,7 +455,7 @@
     }
 
     .recent-list {
-      max-height: 185px;
+      max-height: 210px;
       overflow-y: auto;
       font-size: 0.79rem;
     }
@@ -461,7 +479,7 @@
     .modal-card {
       background: var(--surface);
       border-radius: 18px;
-      max-width: 560px;
+      max-width: 580px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
@@ -548,10 +566,14 @@
     <header class="topbar">
       <div class="hotel-brand">
         <div class="hotel-badge">QA</div>
-        <div class="hotel-title" id="hotelTitle">Quetta Haji Akbar Hotel</div>
+        <div>
+          <div class="hotel-title" id="hotelTitle">Quetta Haji Akbar Hotel</div>
+          <div class="muted" id="activeDayBadge">Day: --</div>
+        </div>
       </div>
       <div class="topbar-right">
         <span class="pill" id="trialPill">24h: 24:00:00</span>
+        <button class="btn btn-soft" id="openHistoryBtn" type="button">History</button>
         <button class="btn btn-soft" id="langToggleBtn" type="button">اردو</button>
         <button class="btn btn-soft" id="openAdminBtn" type="button">Admin</button>
       </div>
@@ -624,10 +646,28 @@
         </div>
 
         <div style="margin-top:12px">
-          <div class="panel-title" style="margin-bottom:6px" id="lblRecentBills">Recent Bills</div>
+          <div class="panel-head" style="margin-bottom:6px">
+            <div class="panel-title" id="lblRecentBills">Recent Bills</div>
+            <button class="btn btn-soft" id="newDayRolloverBtn" type="button">New Day</button>
+          </div>
           <div class="recent-list" id="recentBillsList"></div>
         </div>
       </section>
+    </div>
+  </div>
+
+  <!-- Day History & Calendar Modal -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="historyModalTitle">Past Days & Date History</div>
+        <button class="btn" id="closeHistoryBtn" type="button">X</button>
+      </div>
+      <div class="inline-form">
+        <input type="date" id="historyDateFilter" class="grow" />
+        <button class="btn btn-soft" id="clearHistoryFilterBtn" type="button">All Days</button>
+      </div>
+      <div id="historyArchiveList" style="max-height:380px;overflow-y:auto"></div>
     </div>
   </div>
 
@@ -699,8 +739,7 @@
             <option value="anda">Anda</option>
             <option value="qahwa">Qahwa</option>
             <option value="malai">Malai</option>
-          </select>
-          <input type="number" id="newItemPrice" placeholder="Rs." min="1" style="width:72px" />
+          </select> style="width:72px" />
           <button class="btn btn-primary" id="addNewItemBtn" type="button">+</button>
         </div>
 
@@ -716,9 +755,9 @@
         </div>
       </div>
     </div>
-    </div>
-      <script>
-    const STORAGE_KEY = "quetta_haji_akbar_pos_vip_v3";
+  </div>
+    <script>
+    const STORAGE_KEY = "quetta_haji_akbar_pos_vip_v4";
     const ADMIN_PIN = "123456789";
     const TRIAL_MS = 24 * 60 * 60 * 1000;
 
@@ -749,6 +788,10 @@
         jama: "Jama",
         add: "Add",
         recentBills: "Recent Bills",
+        newDay: "New Day",
+        historyBtn: "History",
+        historyTitle: "Past Days & Date History",
+        allDays: "All Days",
         udhaarModalTitle: "Select or Add Udhaar Name",
         saveUdhaar: "Save Udhaar",
         lockTitle: "Subscription Locked",
@@ -782,6 +825,10 @@
         jama: "جمع",
         add: "شامل",
         recentBills: "حالیہ بل",
+        newDay: "نیا دن",
+        historyBtn: "ہسٹری",
+        historyTitle: "پچھلے دنوں کا حساب اور تاریخ",
+        allDays: "تمام دن",
         udhaarModalTitle: "ادھار کھاتہ نام منتخب یا درج کریں",
         saveUdhaar: "ادھار محفوظ کریں",
         lockTitle: "سبسکرپشن لاک",
@@ -800,6 +847,14 @@
       }
     };
 
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
     function cloneDefaultItems() {
       return DEFAULT_ITEMS.map(item => ({ ...item }));
     }
@@ -809,12 +864,73 @@
         lang: "en",
         locked: false,
         trialExpiresAt: Date.now() + TRIAL_MS,
+        activeDay: getTodayKey(),
         items: cloneDefaultItems(),
         order: [],
         bills: [],
         khata: {},
-        expenses: []
+        expenses: [],
+        history: []
       };
+    }
+
+    function summarizeDaySnapshot(dayKey, bills, expenses, khata) {
+      const cashTotal = bills
+        .filter(b => b.mode === "cash")
+        .reduce((s, b) => s + b.total, 0);
+      const dayUdhaarBilled = bills
+        .filter(b => b.mode === "udhaar")
+        .reduce((s, b) => s + b.total, 0);
+      const expenseTotal = expenses.reduce((s, e) => s + e.amount, 0);
+      const netDrawer = cashTotal - expenseTotal;
+      const totalKhataBalance = Object.values(khata || {}).reduce((s, v) => s + Math.max(0, v), 0);
+
+      return {
+        date: dayKey,
+        cashTotal,
+        dayUdhaarBilled,
+        expenseTotal,
+        netDrawer,
+        totalKhataBalance,
+        billsCount: bills.length,
+        bills: bills.slice(),
+        expenses: expenses.slice(),
+        khataSnapshot: { ...(khata || {}) }
+      };
+    }
+
+    function rollOverToDay(nextDayKey, manual = false) {
+      const hasActivity =
+        (state.bills && state.bills.length > 0) ||
+        (state.expenses && state.expenses.length > 0) ||
+        manual;
+
+      if (hasActivity && state.activeDay) {
+        const snap = summarizeDaySnapshot(state.activeDay, state.bills, state.expenses, state.khata);
+        const existingIdx = state.history.findIndex(h => h.date === snap.date);
+        if (existingIdx >= 0) {
+          state.history[existingIdx] = snap;
+        } else {
+          state.history.unshift(snap);
+        }
+      }
+
+      state.activeDay = nextDayKey;
+      state.bills = [];
+      state.expenses = [];
+      state.order = [];
+    }
+
+    function ensureCurrentDay() {
+      const today = getTodayKey();
+      if (!state.activeDay) {
+        state.activeDay = today;
+        return;
+      }
+      if (state.activeDay !== today) {
+        rollOverToDay(today, false);
+        saveState();
+      }
     }
 
     function loadState() {
@@ -826,11 +942,13 @@
         return {
           ...defaultState(),
           ...parsed,
+          activeDay: parsed.activeDay || getTodayKey(),
           items,
           order: Array.isArray(parsed.order) ? parsed.order : [],
           bills: Array.isArray(parsed.bills) ? parsed.bills : [],
           khata: parsed.khata && typeof parsed.khata === "object" ? parsed.khata : {},
-          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+          history: Array.isArray(parsed.history) ? parsed.history : []
         };
       } catch {
         return defaultState();
@@ -838,6 +956,7 @@
     }
 
     let state = loadState();
+    ensureCurrentDay();
     let adminAuthed = false;
 
     function saveState() {
@@ -867,6 +986,7 @@
     }
 
     function addToOrder(itemId) {
+      ensureCurrentDay();
       const found = state.order.find(x => x.id === itemId);
       if (found) {
         found.qty += 1;
@@ -891,6 +1011,7 @@
     }
 
     function finalizeBill(mode, customerName = "") {
+      ensureCurrentDay();
       const total = getOrderTotal();
       if (total <= 0) return;
       const details = state.order
@@ -964,6 +1085,8 @@
       document.getElementById("ledUdhaar").textContent = udhaarTotal;
       document.getElementById("ledExpense").textContent = expenseTotal;
       document.getElementById("ledNet").textContent = netDrawer;
+      document.getElementById("activeDayBadge").textContent =
+        state.lang === "ur" ? `تاریخ: ${state.activeDay}` : `Day: ${state.activeDay}`;
     }
 
     function renderKhataAndExpenses() {
@@ -998,6 +1121,61 @@
           <span>${b.time} • ${b.mode.toUpperCase()}${b.customer ? " (" + b.customer + ")" : ""} — ${b.details}</span>
           <strong>Rs. ${b.total}</strong>
         </div>`).join("");
+    }
+
+    function renderHistoryArchive() {
+      const filterDate = document.getElementById("historyDateFilter").value;
+      const container = document.getElementById("historyArchiveList");
+      const allRecords = [];
+
+      const liveSnap = summarizeDaySnapshot(state.activeDay, state.bills, state.expenses, state.khata);
+      if (liveSnap.billsCount > 0 || liveSnap.expenseTotal > 0 || state.history.length === 0) {
+        allRecords.push({ ...liveSnap, isLive: true });
+      }
+
+      state.history.forEach(item => {
+        if (item.date !== state.activeDay) {
+          allRecords.push({ ...item, isLive: false });
+        }
+      });
+
+      const filtered = filterDate
+        ? allRecords.filter(r => r.date === filterDate)
+        : allRecords;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="muted">${state.lang === "ur" ? "اس تاریخ کا کوئی ریکارڈ نہیں ملا" : "No record found for this date."}</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(rec => {
+        const tag = rec.isLive
+          ? (state.lang === "ur" ? "آج کا دن" : "Today")
+          : (state.lang === "ur" ? "محفوظ دن" : "Saved Day");
+        const billLines = (rec.bills || [])
+          .map(b => `${b.time} [${b.mode.toUpperCase()}${b.customer ? " - " + b.customer : ""}] ${b.details} = Rs. ${b.total}`)
+          .join(" | ");
+        const expLines = (rec.expenses || [])
+          .map(e => `${e.title}: Rs. ${e.amount}`)
+          .join(", ");
+
+        return `
+          <div class="archive-card">
+            <div class="archive-head">
+              <span>${rec.date} (${tag})</span>
+              <span>${state.lang === "ur" ? "صافی گلہ" : "Net"}: Rs. ${rec.netDrawer}</span>
+            </div>
+            <div class="muted">
+              ${state.lang === "ur" ? "نقد" : "Cash"}: Rs. ${rec.cashTotal} |
+              ${state.lang === "ur" ? "خرچہ" : "Expense"}: Rs. ${rec.expenseTotal} |
+              ${state.lang === "ur" ? "کل کھاتہ" : "Khata"}: Rs. ${rec.totalKhataBalance} |
+              ${state.lang === "ur" ? "بل" : "Bills"}: ${rec.billsCount}
+            </div>
+            ${billLines ? `<div class="muted">${billLines}</div>` : ""}
+            ${expLines ? `<div class="muted">${state.lang === "ur" ? "اخراجات" : "Expenses"}: ${expLines}</div>` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
     function renderAdminEditor() {
@@ -1040,7 +1218,7 @@
       const udhaarTotal = Object.values(state.khata).reduce((s, v) => s + Math.max(0, v), 0);
       const expTotal = state.expenses.reduce((s, e) => s + e.amount, 0);
       document.getElementById("adminRecordsSummary").textContent =
-        `Bills: ${state.bills.length} | Cash: Rs. ${cashTotal} | Udhaar: Rs. ${udhaarTotal} | Expense: Rs. ${expTotal}`;
+        `Day: ${state.activeDay} | Bills: ${state.bills.length} | Cash: Rs. ${cashTotal} | Udhaar: Rs. ${udhaarTotal} | Expense: Rs. ${expTotal}`;
 
       document.getElementById("adminBillsLog").innerHTML = state.bills.map(b => `
         <div class="exp-row">
@@ -1068,6 +1246,10 @@
       document.getElementById("wasooliSubmitBtn").textContent = t.jama;
       document.getElementById("expenseSubmitBtn").textContent = t.add;
       document.getElementById("lblRecentBills").textContent = t.recentBills;
+      document.getElementById("newDayRolloverBtn").textContent = t.newDay;
+      document.getElementById("openHistoryBtn").textContent = t.historyBtn;
+      document.getElementById("historyModalTitle").textContent = t.historyTitle;
+      document.getElementById("clearHistoryFilterBtn").textContent = t.allDays;
       document.getElementById("udhaarModalTitle").textContent = t.udhaarModalTitle;
       document.getElementById("confirmUdhaarBtn").textContent = t.saveUdhaar;
       document.getElementById("lockTitle").textContent = t.lockTitle;
@@ -1099,6 +1281,7 @@
     }
 
     function renderAll() {
+      ensureCurrentDay();
       applyLanguage();
       renderMenu();
       renderOrder();
@@ -1117,6 +1300,28 @@
     document.getElementById("langToggleBtn").addEventListener("click", toggleLang);
     document.getElementById("lockLangBtn").addEventListener("click", toggleLang);
     document.getElementById("adminLangBtn").addEventListener("click", toggleLang);
+
+    document.getElementById("newDayRolloverBtn").addEventListener("click", () => {
+      rollOverToDay(getTodayKey(), true);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("openHistoryBtn").addEventListener("click", () => {
+      renderHistoryArchive();
+      document.getElementById("historyModal").classList.add("open");
+    });
+
+    document.getElementById("closeHistoryBtn").addEventListener("click", () => {
+      document.getElementById("historyModal").classList.remove("open");
+    });
+
+    document.getElementById("historyDateFilter").addEventListener("change", renderHistoryArchive);
+
+    document.getElementById("clearHistoryFilterBtn").addEventListener("click", () => {
+      document.getElementById("historyDateFilter").value = "";
+      renderHistoryArchive();
+    });
 
     document.getElementById("clearOrderBtn").addEventListener("click", () => {
       state.order = [];
@@ -1170,6 +1375,7 @@
 
     document.getElementById("wasooliForm").addEventListener("submit", e => {
       e.preventDefault();
+      ensureCurrentDay();
       const name = document.getElementById("wasooliCustomerSelect").value;
       const amt = Number(document.getElementById("wasooliAmount").value);
       if (!name || amt <= 0) return;
@@ -1181,6 +1387,7 @@
 
     document.getElementById("expenseForm").addEventListener("submit", e => {
       e.preventDefault();
+      ensureCurrentDay();
       const title = document.getElementById("expenseTitle").value.trim();
       const amount = Number(document.getElementById("expenseAmount").value);
       if (!title || amount <= 0) return;
@@ -1288,6 +1495,7 @@
         try {
           const imported = JSON.parse(reader.result);
           state = { ...defaultState(), ...imported };
+          ensureCurrentDay();
           saveState();
           renderAll();
         } catch {}
@@ -1295,8 +1503,14 @@
       reader.readAsText(file);
     });
 
-    setInterval(updateTimerAndLock, 1000);
+    setInterval(() => {
+      ensureCurrentDay();
+      updateTimerAndLock();
+    }, 1000);
     renderAll();
   </script>
 </body>
 </html>
+
+  
+          <input type="number" id="newItemPrice" placeholder="Rs." min="1" 
