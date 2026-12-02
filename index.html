@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quetta Haji Akbar Hotel — POS & Khata</title>
+  <title>Quetta Haji Akbar Hotel — VIP POS & Khata</title>
   <style>
     :root {
-      --bg: #f6f3ec;
+      --bg: #efe9dc;
       --surface: #ffffff;
-      --surface-alt: #faf7f0;
-      --ink: #1b1917;
-      --muted: #665f57;
-      --line: #e4ddd0;
+      --surface-alt: #fcf9f2;
+      --ink: #171717;
+      --muted: #57534e;
+      --line: #dfd4c0;
       --brand: #14532d;
+      --brand-2: #166534;
       --brand-ink: #ffffff;
       --accent: #b45309;
       --accent-soft: #fef3c7;
       --danger: #b91c1c;
       --danger-soft: #fee2e2;
       --ok: #15803d;
-      --ok-soft: #dcfce7;
-      --radius: 14px;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(24, 24, 27, 0.06);
+      --card-shadow: 0 4px 12px rgba(20, 83, 45, 0.06);
     }
 
     * {
@@ -31,9 +33,13 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Nastaliq Urdu", sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top left, rgba(20, 83, 45, 0.08), transparent 42%),
+        radial-gradient(circle at top right, rgba(180, 83, 9, 0.09), transparent 40%),
+        var(--bg);
       color: var(--ink);
       line-height: 1.35;
+      min-height: 100vh;
     }
 
     body.urdu-mode {
@@ -41,102 +47,122 @@
     }
 
     .app {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .topbar {
-      background: var(--surface);
+      background: linear-gradient(135deg, #ffffff 0%, #faf5ea 100%);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 8px 12px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .hotel-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hotel-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), #1e7e43);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(20, 83, 45, 0.25);
     }
 
     .hotel-title {
-      font-size: 1.05rem;
-      font-weight: 800;
+      font-size: 1.12rem;
+      font-weight: 900;
       color: var(--brand);
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .pill {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #fef9c3, #fef08a);
+      border: 1px solid #eab308;
+      color: #854d0e;
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       font-size: 0.78rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .pill.warn {
-      background: var(--accent-soft);
-      border-color: #fcd34d;
-      color: #92400e;
+      font-weight: 800;
     }
 
     .btn {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     }
 
     .btn:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .btn-primary {
-      background: var(--brand);
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
       color: var(--brand-ink);
       border-color: var(--brand);
     }
 
     .btn-cash {
-      background: var(--ok);
+      background: linear-gradient(135deg, #16a34a, #15803d);
       color: #ffffff;
-      border-color: var(--ok);
-      font-size: 0.95rem;
-      padding: 9px 16px;
+      border-color: #15803d;
+      font-size: 0.96rem;
+      padding: 10px 18px;
+      box-shadow: 0 6px 14px rgba(21, 128, 61, 0.25);
     }
 
     .btn-udhaar {
-      background: var(--accent);
+      background: linear-gradient(135deg, #d97706, #b45309);
       color: #ffffff;
-      border-color: var(--accent);
-      font-size: 0.95rem;
-      padding: 9px 16px;
+      border-color: #b45309;
+      font-size: 0.96rem;
+      padding: 10px 18px;
+      box-shadow: 0 6px 14px rgba(180, 83, 9, 0.25);
     }
 
     .btn-danger {
-      background: var(--danger);
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
       color: #ffffff;
-      border-color: var(--danger);
+      border-color: #b91c1c;
     }
 
     .btn-soft {
@@ -146,7 +172,7 @@
     .led-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 9px;
     }
 
     @media (max-width: 680px) {
@@ -156,23 +182,24 @@
     }
 
     .led-card {
-      background: #141714;
+      background: linear-gradient(160deg, #161c18 0%, #0e1310 100%);
       color: #f8fafc;
-      border-radius: 12px;
-      padding: 8px 11px;
-      border: 1px solid #262b26;
+      border-radius: 14px;
+      padding: 10px 13px;
+      border: 1px solid #29352d;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
 
     .led-label {
-      font-size: 0.72rem;
-      color: #a3b1a6;
-      font-weight: 600;
+      font-size: 0.73rem;
+      color: #a7b8ac;
+      font-weight: 700;
     }
 
     .led-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.25rem;
-      font-weight: 800;
+      font-size: 1.35rem;
+      font-weight: 900;
       color: #4ade80;
       margin-top: 2px;
     }
@@ -187,8 +214,8 @@
 
     .main-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 12px;
       align-items: start;
     }
 
@@ -202,7 +229,8 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 10px;
+      padding: 12px;
+      box-shadow: var(--shadow);
     }
 
     .panel-head {
@@ -210,36 +238,46 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .panel-title {
-      font-size: 0.92rem;
-      font-weight: 800;
+      font-size: 0.95rem;
+      font-weight: 900;
     }
 
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    @media (max-width: 480px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .item-card {
-      background: var(--surface-alt);
+      background: linear-gradient(180deg, #ffffff 0%, #faf6ed 100%);
       border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 6px;
+      border-radius: 14px;
+      padding: 11px 8px;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       user-select: none;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .item-card:hover {
       border-color: var(--brand);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(20, 83, 45, 0.12);
     }
 
     .item-card:active {
@@ -248,33 +286,38 @@
     }
 
     .item-icon {
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #fffdf9, #f3ead8);
+      border: 1px solid #e5d8c0;
     }
 
     .item-name {
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 800;
+      color: var(--ink);
     }
 
     .item-price {
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.8rem;
+      font-weight: 900;
       color: var(--brand);
       background: #dcfce7;
-      padding: 1px 8px;
+      border: 1px solid #bbf7d0;
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
     .order-box {
-      margin-top: 10px;
-      background: var(--surface-alt);
+      margin-top: 12px;
+      background: linear-gradient(180deg, #fcfaf5 0%, #f6f0e3 100%);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 10px;
+      border-radius: 14px;
+      padding: 10px 12px;
     }
 
     .order-lines {
@@ -288,22 +331,24 @@
     .order-chip {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 3px 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      border-radius: 9px;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
-        .order-chip button {
+
+    .order-chip button {
       border: none;
       background: var(--danger-soft);
       color: var(--danger);
-      border-radius: 5px;
-      font-weight: 800;
+      border-radius: 6px;
+      font-weight: 900;
       cursor: pointer;
-      padding: 0 5px;
+      padding: 1px 6px;
     }
 
     .order-footer {
@@ -315,7 +360,7 @@
     }
 
     .order-total {
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 900;
     }
 
@@ -327,23 +372,23 @@
 
     .sub-tabs {
       display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 7px;
-      border-radius: 9px;
+      padding: 8px;
+      border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface-alt);
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
     .tab-btn.active {
-      background: var(--brand);
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
       color: #fff;
       border-color: var(--brand);
     }
@@ -353,9 +398,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 8px;
+      padding: 8px 9px;
       border-bottom: 1px solid var(--line);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
     }
 
     .khata-row:last-child, .exp-row:last-child {
@@ -365,6 +410,9 @@
     .khata-bal {
       font-weight: 900;
       color: var(--danger);
+      background: var(--danger-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     .inline-form {
@@ -376,28 +424,29 @@
 
     input, select {
       border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 7px 9px;
-      font-size: 0.84rem;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
       background: #fff;
       color: var(--ink);
     }
 
-    input.grow {
+    input.grow, select.grow {
       flex: 1;
       min-width: 110px;
     }
 
     .recent-list {
-      max-height: 170px;
+      max-height: 185px;
       overflow-y: auto;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -411,25 +460,26 @@
 
     .modal-card {
       background: var(--surface);
-      border-radius: 16px;
+      border-radius: 18px;
       max-width: 560px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 14px;
+      padding: 16px;
       border: 1px solid var(--line);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
     }
 
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .modal-title {
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 1.02rem;
     }
 
     .grid-2 {
@@ -447,7 +497,7 @@
     .lock-screen {
       position: fixed;
       inset: 0;
-      background: #101612;
+      background: radial-gradient(circle at top, #1a2e22 0%, #0d120f 100%);
       color: #ffffff;
       display: none;
       align-items: center;
@@ -461,29 +511,31 @@
     }
 
     .lock-card {
-      background: #1b241e;
-      border: 1px solid #2f3e34;
-      border-radius: 18px;
+      background: #18221c;
+      border: 1px solid #2e4236;
+      border-radius: 20px;
       max-width: 430px;
       width: 100%;
-      padding: 18px;
+      padding: 20px;
       text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
     }
 
     .contact-box {
-      background: #0f1511;
-      border: 1px dashed #4ade80;
-      border-radius: 12px;
-      padding: 10px;
-      margin: 12px 0;
-      font-size: 1.05rem;
-      font-weight: 800;
+      background: #0d1410;
+      border: 1.5px dashed #4ade80;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 14px 0;
+      font-size: 1.15rem;
+      font-weight: 900;
       color: #4ade80;
+      letter-spacing: 0.04em;
     }
 
     .muted {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.79rem;
     }
 
     .hidden {
@@ -494,9 +546,12 @@
 <body>
   <div class="app" id="appRoot">
     <header class="topbar">
-      <div class="hotel-title" id="hotelTitle">Quetta Haji Akbar Hotel</div>
+      <div class="hotel-brand">
+        <div class="hotel-badge">QA</div>
+        <div class="hotel-title" id="hotelTitle">Quetta Haji Akbar Hotel</div>
+      </div>
       <div class="topbar-right">
-        <span class="pill warn" id="trialPill">24h: 24:00:00</span>
+        <span class="pill" id="trialPill">24h: 24:00:00</span>
         <button class="btn btn-soft" id="langToggleBtn" type="button">اردو</button>
         <button class="btn btn-soft" id="openAdminBtn" type="button">Admin</button>
       </div>
@@ -553,7 +608,7 @@
         <div id="khataSection">
           <form class="inline-form" id="wasooliForm">
             <select id="wasooliCustomerSelect" class="grow"></select>
-            <input type="number" id="wasooliAmount" placeholder="Rs." min="1" style="width:84px" />
+            <input type="number" id="wasooliAmount" placeholder="Rs." min="1" style="width:86px" />
             <button class="btn btn-primary" type="submit" id="wasooliSubmitBtn">Jama</button>
           </form>
           <div id="khataList"></div>
@@ -562,14 +617,14 @@
         <div id="expenseSection" class="hidden">
           <form class="inline-form" id="expenseForm">
             <input type="text" id="expenseTitle" class="grow" placeholder="Doodh / Patti / Gas" />
-            <input type="number" id="expenseAmount" placeholder="Rs." min="1" style="width:84px" />
+            <input type="number" id="expenseAmount" placeholder="Rs." min="1" style="width:86px" />
             <button class="btn btn-danger" type="submit" id="expenseSubmitBtn">Add</button>
           </form>
           <div id="expenseList"></div>
         </div>
 
-        <div style="margin-top:10px">
-          <div class="panel-title" style="margin-bottom:4px" id="lblRecentBills">Recent Bills</div>
+        <div style="margin-top:12px">
+          <div class="panel-title" style="margin-bottom:6px" id="lblRecentBills">Recent Bills</div>
           <div class="recent-list" id="recentBillsList"></div>
         </div>
       </section>
@@ -590,4 +645,658 @@
       </div>
     </div>
   </div>
-  
+
+  <!-- Subscription / Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px">
+        <button class="btn btn-soft" id="lockLangBtn" type="button">اردو</button>
+        <button class="btn btn-soft" id="lockAdminBtn" type="button">Admin</button>
+      </div>
+      <h2 id="lockTitle" style="margin:6px 0">Subscription Locked</h2>
+      <p id="lockDesc" class="muted" style="color:#cbd5e1">
+        24 hour free trial or monthly plan Rs. 1500. Contact:
+      </p>
+      <div class="contact-box">03231224080</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn btn-cash" id="free24Btn" type="button">Free 24 Hour Subscription</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="adminPanelTitle">Admin Panel</div>
+        <button class="btn" id="closeAdminBtn" type="button">X</button>
+      </div>
+
+      <div id="adminAuthBox">
+        <div class="inline-form">
+          <input type="password" id="adminPassInput" class="grow" placeholder="Pin" />
+          <button class="btn btn-primary" id="adminLoginBtn" type="button">Unlock</button>
+        </div>
+      </div>
+
+      <div id="adminBody" class="hidden">
+        <div class="grid-2" style="margin-bottom:10px">
+          <button class="btn btn-soft" id="adminLangBtn" type="button">Roman / Urdu</button>
+          <button class="btn btn-soft" id="adminAdd24Btn" type="button">+24 Hours Timer</button>
+          <button class="btn btn-danger" id="adminLockBtn" type="button">Lock System</button>
+          <button class="btn btn-cash" id="adminUnlockBtn" type="button">Unlock System</button>
+        </div>
+
+        <div class="panel-title" style="margin-bottom:6px" id="adminEditItemsTitle">Items & Prices</div>
+        <div id="adminItemsEditor"></div>
+
+        <div class="inline-form" style="margin-top:8px">
+          <input type="text" id="newItemRoman" placeholder="Roman Name" style="width:120px" />
+          <input type="text" id="newItemUrdu" placeholder="Urdu Name" style="width:120px" />
+          <select id="newItemIcon">
+            <option value="chai">Chai</option>
+            <option value="paratha">Paratha</option>
+            <option value="anda">Anda</option>
+            <option value="qahwa">Qahwa</option>
+            <option value="malai">Malai</option>
+          </select>
+          <input type="number" id="newItemPrice" placeholder="Rs." min="1" style="width:72px" />
+          <button class="btn btn-primary" id="addNewItemBtn" type="button">+</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="panel-title" style="margin-bottom:4px" id="adminRecordsTitle">Sales & Khata Records</div>
+          <div id="adminRecordsSummary" class="muted" style="margin-bottom:6px"></div>
+          <div class="action-row" style="margin-bottom:8px">
+            <button class="btn btn-soft" id="exportDataBtn" type="button">Backup JSON</button>
+            <button class="btn btn-soft" id="importDataTriggerBtn" type="button">Restore JSON</button>
+            <input type="file" id="importFileInput" accept=".json" class="hidden" />
+          </div>
+          <div id="adminBillsLog" class="recent-list"></div>
+        </div>
+      </div>
+    </div>
+    </div>
+      <script>
+    const STORAGE_KEY = "quetta_haji_akbar_pos_vip_v3";
+    const ADMIN_PIN = "123456789";
+    const TRIAL_MS = 24 * 60 * 60 * 1000;
+
+    const DEFAULT_ITEMS = [
+      { id: "cut_chai", roman: "Cut Chai", urdu: "کٹ چائے", icon: "chai", price: 70 },
+      { id: "full_chai", roman: "Full Chai", urdu: "فل چائے", icon: "chai", price: 100 },
+      { id: "sada_paratha", roman: "Sada Paratha", urdu: "سادہ پراٹھا", icon: "paratha", price: 60 },
+      { id: "anda_fry", roman: "Anda Fry", urdu: "انڈا فرائی", icon: "anda", price: 60 },
+      { id: "sabz_qahwa", roman: "Sabz Qahwa", urdu: "سبز قہوہ", icon: "qahwa", price: 60 },
+      { id: "malai_chai", roman: "Malai Chai", urdu: "ملائی چائے", icon: "malai", price: 120 }
+    ];
+
+    const TEXT = {
+      en: {
+        hotel: "Quetta Haji Akbar Hotel",
+        cashToday: "Cash Sale",
+        udhaarTotal: "Total Udhaar",
+        expense: "Expenses",
+        netDrawer: "Net Drawer",
+        menuTitle: "Hotel Menu",
+        subHint: "Rs. 1500 / Month",
+        bill: "Bill",
+        clear: "Clear",
+        cash: "CASH",
+        udhaar: "UDHAAR",
+        tabKhata: "Udhaar Khata",
+        tabExpense: "Kharcha",
+        jama: "Jama",
+        add: "Add",
+        recentBills: "Recent Bills",
+        udhaarModalTitle: "Select or Add Udhaar Name",
+        saveUdhaar: "Save Udhaar",
+        lockTitle: "Subscription Locked",
+        lockDesc: "24 hour free trial or monthly plan Rs. 1500. Contact:",
+        free24: "Free 24 Hour Subscription",
+        adminPanel: "Admin Panel",
+        unlock: "Unlock",
+        add24: "+24 Hours Timer",
+        lockSys: "Lock System",
+        unlockSys: "Unlock System",
+        editItems: "Items & Prices",
+        salesRecords: "Sales & Khata Records",
+        backup: "Backup JSON",
+        restore: "Restore JSON",
+        langSwitch: "اردو"
+      },
+      ur: {
+        hotel: "کوئٹہ حاجی اکبر ہوٹل",
+        cashToday: "نقد سیل",
+        udhaarTotal: "کل ادھار",
+        expense: "خرچہ",
+        netDrawer: "صافی گلہ",
+        menuTitle: "ہوٹل مینو",
+        subHint: "1500 روپے ماہانہ",
+        bill: "بل",
+        clear: "صاف",
+        cash: "کیش",
+        udhaar: "ادھار",
+        tabKhata: "ادھار کھاتہ",
+        tabExpense: "خرچہ",
+        jama: "جمع",
+        add: "شامل",
+        recentBills: "حالیہ بل",
+        udhaarModalTitle: "ادھار کھاتہ نام منتخب یا درج کریں",
+        saveUdhaar: "ادھار محفوظ کریں",
+        lockTitle: "سبسکرپشن لاک",
+        lockDesc: "24 گھنٹے فری ٹرائل یا ماہانہ پلان 1500 روپے۔ رابطہ:",
+        free24: "فری 24 گھنٹے سبسکرپشن",
+        adminPanel: "ایڈمن پینل",
+        unlock: "کھولیں",
+        add24: "+24 گھنٹے ٹائمر",
+        lockSys: "سسٹم لاک کریں",
+        unlockSys: "سسٹم ان لاک کریں",
+        editItems: "آئٹمز اور قیمتیں",
+        salesRecords: "سیلز اور کھاتہ ریکارڈ",
+        backup: "بیک اپ ڈاؤن لوڈ",
+        restore: "ڈیٹا بحال کریں",
+        langSwitch: "Roman"
+      }
+    };
+
+    function cloneDefaultItems() {
+      return DEFAULT_ITEMS.map(item => ({ ...item }));
+    }
+
+    function defaultState() {
+      return {
+        lang: "en",
+        locked: false,
+        trialExpiresAt: Date.now() + TRIAL_MS,
+        items: cloneDefaultItems(),
+        order: [],
+        bills: [],
+        khata: {},
+        expenses: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const items = Array.isArray(parsed.items) && parsed.items.length ? parsed.items : cloneDefaultItems();
+        return {
+          ...defaultState(),
+          ...parsed,
+          items,
+          order: Array.isArray(parsed.order) ? parsed.order : [],
+          bills: Array.isArray(parsed.bills) ? parsed.bills : [],
+          khata: parsed.khata && typeof parsed.khata === "object" ? parsed.khata : {},
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let adminAuthed = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function svgIcon(type) {
+      if (type === "paratha") {
+        return `<svg width="32" height="32" viewBox="0 0 36 36"><defs><radialGradient id="pg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#fde68a"/><stop offset="65%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs><circle cx="18" cy="18" r="14" fill="url(#pg)" stroke="#78350f" stroke-width="2"/><path d="M9 15 Q18 11 27 15 M10 21 Q18 17 26 21" stroke="#78350f" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
+      }
+      if (type === "anda") {
+        return `<svg width="32" height="32" viewBox="0 0 36 36"><ellipse cx="18" cy="19" rx="13.5" ry="10.5" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><circle cx="18" cy="19" r="5.5" fill="#f97316"/><circle cx="16.3" cy="17.2" r="1.6" fill="#fed7aa"/></svg>`;
+      }
+      if (type === "qahwa") {
+        return `<svg width="32" height="32" viewBox="0 0 36 36"><path d="M9 12h16v11a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="#65a30d" stroke="#3f6212" stroke-width="1.5"/><path d="M25 14h3a3 3 0 0 1 0 6h-3" stroke="#4d7c0f" stroke-width="2" fill="none"/><ellipse cx="17" cy="12" rx="8" ry="2.2" fill="#bef264"/></svg>`;
+      }
+      if (type === "malai") {
+        return `<svg width="32" height="32" viewBox="0 0 36 36"><path d="M8 14h16v10a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="#b45309" stroke="#78350f" stroke-width="1.5"/><ellipse cx="16" cy="13.5" rx="8.5" ry="4" fill="#fef3c7" stroke="#fde68a" stroke-width="1.2"/></svg>`;
+      }
+      return `<svg width="32" height="32" viewBox="0 0 36 36"><path d="M8 13h16v11a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="#9a3412" stroke="#7c2d12" stroke-width="1.5"/><path d="M24 15h3a3 3 0 0 1 0 6h-3" stroke="#7c2d12" stroke-width="2" fill="none"/><ellipse cx="16" cy="13" rx="8" ry="2.2" fill="#fed7aa"/></svg>`;
+    }
+
+    function itemLabel(item) {
+      return state.lang === "ur" ? item.urdu : item.roman;
+    }
+
+    function addToOrder(itemId) {
+      const found = state.order.find(x => x.id === itemId);
+      if (found) {
+        found.qty += 1;
+      } else {
+        state.order.push({ id: itemId, qty: 1 });
+      }
+      saveState();
+      renderOrder();
+    }
+
+    function removeFromOrder(itemId) {
+      state.order = state.order.filter(x => x.id !== itemId);
+      saveState();
+      renderOrder();
+    }
+
+    function getOrderTotal() {
+      return state.order.reduce((sum, entry) => {
+        const item = state.items.find(i => i.id === entry.id);
+        return sum + (item ? item.price * entry.qty : 0);
+      }, 0);
+    }
+
+    function finalizeBill(mode, customerName = "") {
+      const total = getOrderTotal();
+      if (total <= 0) return;
+      const details = state.order
+        .map(entry => {
+          const item = state.items.find(i => i.id === entry.id);
+          return item ? `${itemLabel(item)} x${entry.qty}` : "";
+        })
+        .filter(Boolean)
+        .join(", ");
+
+      state.bills.unshift({
+        id: Date.now(),
+        mode,
+        customer: customerName.trim(),
+        details,
+        total,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+
+      if (mode === "udhaar") {
+        const name = customerName.trim() || (state.lang === "ur" ? "گاہک" : "Gahak");
+        state.khata[name] = (state.khata[name] || 0) + total;
+      }
+
+      state.order = [];
+      saveState();
+      renderAll();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = "";
+      state.items.forEach(item => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "item-card";
+        card.innerHTML = `
+          <div class="item-icon">${svgIcon(item.icon)}</div>
+          <div class="item-name">${itemLabel(item)}</div>
+          <div class="item-price">Rs. ${item.price}</div>
+        `;
+        card.addEventListener("click", () => addToOrder(item.id));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderOrder() {
+      const box = document.getElementById("orderLines");
+      box.innerHTML = "";
+      state.order.forEach(entry => {
+        const item = state.items.find(i => i.id === entry.id);
+        if (!item) return;
+        const chip = document.createElement("span");
+        chip.className = "order-chip";
+        chip.innerHTML = `${itemLabel(item)} x${entry.qty} (${item.price * entry.qty}) <button type="button">x</button>`;
+        chip.querySelector("button").addEventListener("click", () => removeFromOrder(item.id));
+        box.appendChild(chip);
+      });
+      document.getElementById("orderTotalVal").textContent = getOrderTotal();
+    }
+
+    function renderSummary() {
+      const cashTotal = state.bills
+        .filter(b => b.mode === "cash")
+        .reduce((s, b) => s + b.total, 0);
+      const udhaarTotal = Object.values(state.khata).reduce((s, v) => s + Math.max(0, v), 0);
+      const expenseTotal = state.expenses.reduce((s, e) => s + e.amount, 0);
+      const netDrawer = cashTotal - expenseTotal;
+
+      document.getElementById("ledCash").textContent = cashTotal;
+      document.getElementById("ledUdhaar").textContent = udhaarTotal;
+      document.getElementById("ledExpense").textContent = expenseTotal;
+      document.getElementById("ledNet").textContent = netDrawer;
+    }
+
+    function renderKhataAndExpenses() {
+      const sel = document.getElementById("wasooliCustomerSelect");
+      const list = document.getElementById("khataList");
+      const entries = Object.entries(state.khata).filter(([, bal]) => bal > 0);
+
+      sel.innerHTML = entries.length
+        ? entries.map(([name, bal]) => `<option value="${name}">${name} (${bal})</option>`).join("")
+        : `<option value="">--</option>`;
+
+      list.innerHTML = entries.length
+        ? entries.map(([name, bal]) => `
+            <div class="khata-row">
+              <strong>${name}</strong>
+              <span class="khata-bal">Rs. ${bal}</span>
+            </div>`).join("")
+        : `<div class="muted">--</div>`;
+
+      const expList = document.getElementById("expenseList");
+      expList.innerHTML = state.expenses.length
+        ? state.expenses.map(e => `
+            <div class="exp-row">
+              <span>${e.title}</span>
+              <strong>Rs. ${e.amount}</strong>
+            </div>`).join("")
+        : `<div class="muted">--</div>`;
+
+      const rec = document.getElementById("recentBillsList");
+      rec.innerHTML = state.bills.slice(0, 12).map(b => `
+        <div class="exp-row">
+          <span>${b.time} • ${b.mode.toUpperCase()}${b.customer ? " (" + b.customer + ")" : ""} — ${b.details}</span>
+          <strong>Rs. ${b.total}</strong>
+        </div>`).join("");
+    }
+
+    function renderAdminEditor() {
+      const wrap = document.getElementById("adminItemsEditor");
+      wrap.innerHTML = "";
+      state.items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "inline-form";
+        row.innerHTML = `
+          <input type="text" value="${item.roman}" style="width:110px" />
+          <input type="text" value="${item.urdu}" style="width:110px" />
+          <input type="number" value="${item.price}" min="1" style="width:78px" />
+          <button class="btn btn-primary" type="button">Save</button>
+          <button class="btn btn-danger" type="button">Del</button>
+        `;
+        const inputs = row.querySelectorAll("input");
+        const [saveBtn, delBtn] = row.querySelectorAll("button");
+
+        saveBtn.addEventListener("click", () => {
+          state.items[idx].roman = inputs[0].value.trim() || item.roman;
+          state.items[idx].urdu = inputs[1].value.trim() || item.urdu;
+          const nextPrice = Number(inputs[2].value);
+          if (nextPrice > 0) state.items[idx].price = nextPrice;
+          saveState();
+          renderMenu();
+          renderOrder();
+        });
+
+        delBtn.addEventListener("click", () => {
+          state.items.splice(idx, 1);
+          saveState();
+          renderMenu();
+          renderAdminEditor();
+        });
+
+        wrap.appendChild(row);
+      });
+
+      const cashTotal = state.bills.filter(b => b.mode === "cash").reduce((s, b) => s + b.total, 0);
+      const udhaarTotal = Object.values(state.khata).reduce((s, v) => s + Math.max(0, v), 0);
+      const expTotal = state.expenses.reduce((s, e) => s + e.amount, 0);
+      document.getElementById("adminRecordsSummary").textContent =
+        `Bills: ${state.bills.length} | Cash: Rs. ${cashTotal} | Udhaar: Rs. ${udhaarTotal} | Expense: Rs. ${expTotal}`;
+
+      document.getElementById("adminBillsLog").innerHTML = state.bills.map(b => `
+        <div class="exp-row">
+          <span>${b.time} [${b.mode}] ${b.customer || ""} — ${b.details}</span>
+          <strong>Rs. ${b.total}</strong>
+        </div>`).join("");
+    }
+
+    function applyLanguage() {
+      const t = TEXT[state.lang === "ur" ? "ur" : "en"];
+      document.body.classList.toggle("urdu-mode", state.lang === "ur");
+      document.getElementById("hotelTitle").textContent = t.hotel;
+      document.getElementById("lblCashToday").textContent = t.cashToday;
+      document.getElementById("lblUdhaarTotal").textContent = t.udhaarTotal;
+      document.getElementById("lblExpense").textContent = t.expense;
+      document.getElementById("lblNetDrawer").textContent = t.netDrawer;
+      document.getElementById("lblMenuTitle").textContent = t.menuTitle;
+      document.getElementById("lblSubRateHint").textContent = t.subHint;
+      document.getElementById("lblBillTotal").textContent = t.bill;
+      document.getElementById("clearOrderBtn").textContent = t.clear;
+      document.getElementById("cashBillBtn").textContent = t.cash;
+      document.getElementById("openUdhaarModalBtn").textContent = t.udhaar;
+      document.getElementById("tabKhataBtn").textContent = t.tabKhata;
+      document.getElementById("tabExpenseBtn").textContent = t.tabExpense;
+      document.getElementById("wasooliSubmitBtn").textContent = t.jama;
+      document.getElementById("expenseSubmitBtn").textContent = t.add;
+      document.getElementById("lblRecentBills").textContent = t.recentBills;
+      document.getElementById("udhaarModalTitle").textContent = t.udhaarModalTitle;
+      document.getElementById("confirmUdhaarBtn").textContent = t.saveUdhaar;
+      document.getElementById("lockTitle").textContent = t.lockTitle;
+      document.getElementById("lockDesc").textContent = t.lockDesc;
+      document.getElementById("free24Btn").textContent = t.free24;
+      document.getElementById("adminPanelTitle").textContent = t.adminPanel;
+      document.getElementById("adminLoginBtn").textContent = t.unlock;
+      document.getElementById("adminAdd24Btn").textContent = t.add24;
+      document.getElementById("adminLockBtn").textContent = t.lockSys;
+      document.getElementById("adminUnlockBtn").textContent = t.unlockSys;
+      document.getElementById("adminEditItemsTitle").textContent = t.editItems;
+      document.getElementById("adminRecordsTitle").textContent = t.salesRecords;
+      document.getElementById("exportDataBtn").textContent = t.backup;
+      document.getElementById("importDataTriggerBtn").textContent = t.restore;
+      document.getElementById("langToggleBtn").textContent = t.langSwitch;
+      document.getElementById("lockLangBtn").textContent = t.langSwitch;
+    }
+
+    function updateTimerAndLock() {
+      const rem = Math.max(0, (state.trialExpiresAt || 0) - Date.now());
+      const hrs = String(Math.floor(rem / 3600000)).padStart(2, "0");
+      const mins = String(Math.floor((rem % 3600000) / 60000)).padStart(2, "0");
+      const secs = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
+      document.getElementById("trialPill").textContent = `24h: ${hrs}:${mins}:${secs}`;
+
+      const expired = rem <= 0;
+      const isLocked = Boolean(state.locked || expired);
+      document.getElementById("lockScreen").classList.toggle("active", isLocked);
+    }
+
+    function renderAll() {
+      applyLanguage();
+      renderMenu();
+      renderOrder();
+      renderSummary();
+      renderKhataAndExpenses();
+      updateTimerAndLock();
+      if (adminAuthed) renderAdminEditor();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "ur" ? "en" : "ur";
+      saveState();
+      renderAll();
+    }
+
+    document.getElementById("langToggleBtn").addEventListener("click", toggleLang);
+    document.getElementById("lockLangBtn").addEventListener("click", toggleLang);
+    document.getElementById("adminLangBtn").addEventListener("click", toggleLang);
+
+    document.getElementById("clearOrderBtn").addEventListener("click", () => {
+      state.order = [];
+      saveState();
+      renderOrder();
+    });
+
+    document.getElementById("cashBillBtn").addEventListener("click", () => finalizeBill("cash"));
+
+    document.getElementById("openUdhaarModalBtn").addEventListener("click", () => {
+      if (getOrderTotal() <= 0) return;
+      const chips = document.getElementById("quickCustomerChips");
+      chips.innerHTML = "";
+      Object.keys(state.khata).forEach(name => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-soft";
+        b.textContent = name;
+        b.addEventListener("click", () => {
+          document.getElementById("udhaarCustomerInput").value = name;
+        });
+        chips.appendChild(b);
+      });
+      document.getElementById("udhaarCustomerInput").value = "";
+      document.getElementById("udhaarModal").classList.add("open");
+    });
+
+    document.getElementById("closeUdhaarModalBtn").addEventListener("click", () => {
+      document.getElementById("udhaarModal").classList.remove("open");
+    });
+
+    document.getElementById("confirmUdhaarBtn").addEventListener("click", () => {
+      const name = document.getElementById("udhaarCustomerInput").value;
+      document.getElementById("udhaarModal").classList.remove("open");
+      finalizeBill("udhaar", name);
+    });
+
+    document.getElementById("tabKhataBtn").addEventListener("click", () => {
+      document.getElementById("tabKhataBtn").classList.add("active");
+      document.getElementById("tabExpenseBtn").classList.remove("active");
+      document.getElementById("khataSection").classList.remove("hidden");
+      document.getElementById("expenseSection").classList.add("hidden");
+    });
+
+    document.getElementById("tabExpenseBtn").addEventListener("click", () => {
+      document.getElementById("tabExpenseBtn").classList.add("active");
+      document.getElementById("tabKhataBtn").classList.remove("active");
+      document.getElementById("expenseSection").classList.remove("hidden");
+      document.getElementById("khataSection").classList.add("hidden");
+    });
+
+    document.getElementById("wasooliForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("wasooliCustomerSelect").value;
+      const amt = Number(document.getElementById("wasooliAmount").value);
+      if (!name || amt <= 0) return;
+      state.khata[name] = Math.max(0, (state.khata[name] || 0) - amt);
+      document.getElementById("wasooliAmount").value = "";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("expenseForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const title = document.getElementById("expenseTitle").value.trim();
+      const amount = Number(document.getElementById("expenseAmount").value);
+      if (!title || amount <= 0) return;
+      state.expenses.unshift({ id: Date.now(), title, amount });
+      document.getElementById("expenseTitle").value = "";
+      document.getElementById("expenseAmount").value = "";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("free24Btn").addEventListener("click", () => {
+      state.locked = false;
+      state.trialExpiresAt = Date.now() + TRIAL_MS;
+      saveState();
+      renderAll();
+    });
+
+    function openAdmin() {
+      document.getElementById("adminModal").classList.add("open");
+      document.getElementById("adminAuthBox").classList.toggle("hidden", adminAuthed);
+      document.getElementById("adminBody").classList.toggle("hidden", !adminAuthed);
+      if (adminAuthed) renderAdminEditor();
+    }
+
+    document.getElementById("openAdminBtn").addEventListener("click", openAdmin);
+    document.getElementById("lockAdminBtn").addEventListener("click", openAdmin);
+
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.remove("open");
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", () => {
+      const pin = document.getElementById("adminPassInput").value.trim();
+      if (pin === ADMIN_PIN) {
+        adminAuthed = true;
+        document.getElementById("adminPassInput").value = "";
+        openAdmin();
+      }
+    });
+
+    document.getElementById("adminAdd24Btn").addEventListener("click", () => {
+      const base = Math.max(Date.now(), state.trialExpiresAt || Date.now());
+      state.trialExpiresAt = base + TRIAL_MS;
+      state.locked = false;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("adminLockBtn").addEventListener("click", () => {
+      state.locked = true;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("adminUnlockBtn").addEventListener("click", () => {
+      state.locked = false;
+      if ((state.trialExpiresAt || 0) <= Date.now()) {
+        state.trialExpiresAt = Date.now() + TRIAL_MS;
+      }
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("addNewItemBtn").addEventListener("click", () => {
+      const roman = document.getElementById("newItemRoman").value.trim();
+      const urdu = document.getElementById("newItemUrdu").value.trim();
+      const icon = document.getElementById("newItemIcon").value;
+      const price = Number(document.getElementById("newItemPrice").value);
+      if (!roman && !urdu) return;
+      if (price <= 0) return;
+      state.items.push({
+        id: "item_" + Date.now(),
+        roman: roman || urdu,
+        urdu: urdu || roman,
+        icon,
+        price
+      });
+      document.getElementById("newItemRoman").value = "";
+      document.getElementById("newItemUrdu").value = "";
+      document.getElementById("newItemPrice").value = "";
+      saveState();
+      renderMenu();
+      renderAdminEditor();
+    });
+
+    document.getElementById("exportDataBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "quetta-haji-akbar-pos-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importDataTriggerBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = { ...defaultState(), ...imported };
+          saveState();
+          renderAll();
+        } catch {}
+      };
+      reader.readAsText(file);
+    });
+
+    setInterval(updateTimerAndLock, 1000);
+    renderAll();
+  </script>
+</body>
+</html>
